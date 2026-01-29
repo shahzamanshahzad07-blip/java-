@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js</title>
+</head>
+<style>
+
+/* .img{
+    height: 300px;
+    width: 400px;
+
+} */
+.container{
+    
+    position: relative;
+        width: 400px;   
+}
+
+.img {
+    width: 100%;
+    display: block;
+}
+
+.bg{
+
+    position: absolute; 
+    top: 30px;     
+    left: 30px;
+    width: 340px;  
+    height: 230px;
+     
+ 
+}
+.btn1, .btn2{
+    
+    align-items: center;
+    margin-top: 10px;
+    width: 60px;
+    height: 50px;
+    background-color: aqua;
+
+}
+    /* .box{
+        height: 300px;
+        width: 300px;
+        box-shadow: 0 0 30px 10px black;
+    }
+    #on{
+        display: none;
+    } */
+    .box{
+        border: 5px solid black;
+        height: 500px;
+        width: 300px;
+        box-shadow: 0 0 30px 10px black;
+        position: relative;
+        left: 400px;
+    }
+    #btn2, #btn3{
+        height: 50px;
+        width: 60px;
+        background-color: yellow;
+        border: 1px solid black;
+        
+        left: 400px;
+    }
+    .enter{
+        display: flex;
+        gap: 10px;
+        position: fixed;left: 400px;
+        top: 530px;
+    }
+
+
+
+
+
+
+</style>
+<body>
+    
+
+
+
+<!-- <div class="box" id="box"></div>
+
+ <button  onmouseover="changeRed()"  onmouseleave="setDefault()">red</button>
+
+
+ <div class="main">
+    <img id="off" src="https://www.w3schools.com/js/pic_bulboff.gif" alt="">
+    <img id="on" src="https://www.w3schools.com/js/pic_bulbon.gif" alt="">
+ </div>
+
+ <button onclick="onbulb()" >On</button>
+<button onclick="offbulb()">Off</button> -->
+
+<!-- <div class="container">
+    <img id="img" class="img" src="data:image/jpeg;base64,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" alt="">
+<img id="bg" class="bg" src="https://cdn.pixabay.com/animation/2024/07/01/11/54/11-54-04-381_256.gif" alt="">
+</div>
+
+<button class="btn1" onclick="onRain()" >On</button>
+<button class="btn2" onclick = "offRain()">off</button> -->
+
+
+
+<!-- <div class="box" id="box"></div>
+<input type="text" id="text" placeholder="Enter Something">
+<button onclick="apply()">Apply</button> -->
+
+<!-- <div class="box" id="box"  style="display:none;"></div>
+<div class="enter"><input type="text" id="text" placeholder="Enter Something">
+<button onclick="apply()">Apply</button>
+<button id="btn2" onclick="pageOpen()">open</button>
+<button style="display: none;" id="btn3" onclick="pageClose()">close</button></div> -->
+    <script src="java1.js"></script>
+</body>
+</html>
